@@ -1,0 +1,17 @@
+{
+  "note": "J1 is the surveyed junction. J2 and J3 are demonstration neighbours, not surveyed places.",
+  "junctions": [
+    {"id": "J1", "name": "Surveyed junction (D1)", "approaches": ["Nindar", "Delhi", "Chomu Pulia", "Mansarovar"],
+     "opposite": {"Nindar": "Chomu Pulia", "Chomu Pulia": "Nindar", "Delhi": "Mansarovar", "Mansarovar": "Delhi"}},
+    {"id": "J2", "name": "Demo junction 2", "approaches": ["North", "East", "South", "West"],
+     "opposite": {"North": "South", "South": "North", "East": "West", "West": "East"}},
+    {"id": "J3", "name": "Demo junction 3", "approaches": ["North", "East", "South", "West"],
+     "opposite": {"North": "South", "South": "North", "East": "West", "West": "East"}}
+  ],
+  "links": [
+    {"from": "J1", "exit": "Delhi", "to": "J2", "approach": "West", "travel_s": 45, "capacity_pcu": 90},
+    {"from": "J2", "exit": "West", "to": "J1", "approach": "Delhi", "travel_s": 45, "capacity_pcu": 90},
+    {"from": "J2", "exit": "East", "to": "J3", "approach": "West", "travel_s": 40, "capacity_pcu": 80},
+    {"from": "J3", "exit": "West", "to": "J2", "approach": "East", "travel_s": 40, "capacity_pcu": 80}
+  ]
+}

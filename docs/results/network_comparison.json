@@ -1,0 +1,48 @@
+{
+  "coordination": [
+    {
+      "demand_scale": 0.25,
+      "independent_s": 19.2,
+      "coordinated_s": 19.1,
+      "runs_where_coordination_was_better": 17,
+      "runs": 40
+    },
+    {
+      "demand_scale": 0.5,
+      "independent_s": 23.4,
+      "coordinated_s": 23.3,
+      "runs_where_coordination_was_better": 27,
+      "runs": 40
+    },
+    {
+      "demand_scale": 0.75,
+      "independent_s": 33.7,
+      "coordinated_s": 33.4,
+      "runs_where_coordination_was_better": 20,
+      "runs": 40
+    }
+  ],
+  "ambulance": [
+    {
+      "demand_scale": 0.25,
+      "runs": 40,
+      "without_priority_s": 41.9,
+      "with_priority_s": 5.1,
+      "worst_with_priority_s": 10.0
+    },
+    {
+      "demand_scale": 0.5,
+      "runs": 40,
+      "without_priority_s": 49.8,
+      "with_priority_s": 9.0,
+      "worst_with_priority_s": 16.0
+    },
+    {
+      "demand_scale": 0.75,
+      "runs": 40,
+      "without_priority_s": 52.5,
+      "with_priority_s": 10.3,
+      "worst_with_priority_s": 18.0
+    }
+  ]
+}
