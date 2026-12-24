@@ -1,0 +1,44 @@
+{
+  "weights": "ambulance_yolo11n.pt",
+  "ambulance_images": 61,
+  "cctv_images": 300,
+  "thresholds": [
+    {
+      "confidence": 0.3,
+      "ambulances_found_pct": 91.8,
+      "false_alarm_images": 5
+    },
+    {
+      "confidence": 0.4,
+      "ambulances_found_pct": 86.9,
+      "false_alarm_images": 3
+    },
+    {
+      "confidence": 0.5,
+      "ambulances_found_pct": 75.4,
+      "false_alarm_images": 1
+    },
+    {
+      "confidence": 0.6,
+      "ambulances_found_pct": 59.0,
+      "false_alarm_images": 1
+    },
+    {
+      "confidence": 0.7,
+      "ambulances_found_pct": 27.9,
+      "false_alarm_images": 0
+    },
+    {
+      "confidence": 0.8,
+      "ambulances_found_pct": 0.0,
+      "false_alarm_images": 0
+    }
+  ],
+  "highest_scoring_cctv_images": {
+    "39559.png": 0.626214861869812,
+    "407602.png": 0.4558417499065399,
+    "863076.png": 0.45435985922813416,
+    "677555.png": 0.3673956096172333,
+    "930848.png": 0.31116828322410583
+  }
+}

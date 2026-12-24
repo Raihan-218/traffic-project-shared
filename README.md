@@ -61,6 +61,11 @@ $env:DEVICE_KEY = "same value as in .env"
     --weights ..\assets\weights\uvh26_yolo11s.pt --server http://127.0.0.1:8000 --loop --show
 ```
 
+Model files are not in Git. Download
+[UVH-26-MV-YOLOv11-S.pt](https://huggingface.co/iisc-aim/UVH-26/tree/main/weights/YOLOv11-S)
+and save it as `..\assets\weights\uvh26_yolo11s.pt`. For ambulance priority add
+`--ambulance-weights ..\assets\weights\ambulance_yolo11n.pt` (ask the team for this file).
+
 **4. Raspberry Pi**: see [docs/LAB_GUIDE.md](docs/LAB_GUIDE.md).
 
 ## Tests

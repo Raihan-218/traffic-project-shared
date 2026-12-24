@@ -45,7 +45,7 @@ class VehicleDetector:
 class AmbulanceDetector:
     """One-class detector with a vote over recent frames against false alarms."""
 
-    def __init__(self, weights: Path, confidence: float = 0.6, needed: int = 3, window: int = 5,
+    def __init__(self, weights: Path, confidence: float = 0.5, needed: int = 3, window: int = 5,
                  device: str | None = None) -> None:
         self.model = YOLO(str(weights))
         self.confidence = confidence
