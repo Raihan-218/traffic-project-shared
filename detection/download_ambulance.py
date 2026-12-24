@@ -20,6 +20,8 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import cv2
+
 from detection.download_uvh26 import fetch
 
 BUCKET = "https://open-images-dataset.s3.amazonaws.com"
@@ -37,10 +39,20 @@ def read_boxes(path: Path) -> dict[str, list[str]]:
     return boxes
 
 
+def shrink(path: Path, longest: int) -> None:
+    """Reduce large photos once, so training does not decode them every epoch."""
+    image = cv2.imread(str(path))
+    if image is None or max(image.shape[:2]) <= longest:
+        return
+    scale = longest / max(image.shape[:2])
+    cv2.imwrite(str(path), cv2.resize(image, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--negatives", type=Path)
+    parser.add_argument("--longest-side", type=int, default=800)
     args = parser.parse_args()
 
     for source, split in (("train", "train"), ("validation", "val"), ("test", "test")):
@@ -64,6 +76,11 @@ def main() -> None:
             split = "val" if index % 5 == 0 else "train"
             shutil.copy2(image, args.out / "images" / split / f"neg_{image.name}")
             (args.out / "labels" / split / f"neg_{image.stem}.txt").write_text("", encoding="utf-8")
+
+    # Labels are fractions of the image, so they stay correct.
+    pictures = [p for p in (args.out / "images").rglob("*") if p.suffix in {".jpg", ".png"}]
+    with ThreadPoolExecutor(4) as pool:
+        list(pool.map(lambda p: shrink(p, args.longest_side), pictures))
 
     (args.out / "data.yaml").write_text(
         f"path: {args.out.resolve().as_posix()}\ntrain: images/train\nval: images/val\n"

@@ -1,0 +1,59 @@
+{
+  "weights": "uvh26_yolo11s.pt",
+  "images": 300,
+  "confidence": 0.25,
+  "device": "cuda:0",
+  "overall": {
+    "precision": 0.811,
+    "recall": 0.804,
+    "f1": 0.807,
+    "labelled": 3416
+  },
+  "count_error_pct": 15.0,
+  "count_bias_pct": -0.9,
+  "median_ms_per_image": 29.5,
+  "classes": {
+    "car": {
+      "precision": 0.723,
+      "recall": 0.845,
+      "f1": 0.779,
+      "labelled": 696
+    },
+    "two_wheeler": {
+      "precision": 0.875,
+      "recall": 0.822,
+      "f1": 0.848,
+      "labelled": 1728
+    },
+    "auto": {
+      "precision": 0.911,
+      "recall": 0.838,
+      "f1": 0.873,
+      "labelled": 501
+    },
+    "lcv": {
+      "precision": 0.606,
+      "recall": 0.689,
+      "f1": 0.645,
+      "labelled": 212
+    },
+    "bus": {
+      "precision": 0.703,
+      "recall": 0.732,
+      "f1": 0.717,
+      "labelled": 97
+    },
+    "truck": {
+      "precision": 0.641,
+      "recall": 0.573,
+      "f1": 0.605,
+      "labelled": 143
+    },
+    "bicycle": {
+      "precision": 0.9,
+      "recall": 0.462,
+      "f1": 0.61,
+      "labelled": 39
+    }
+  }
+}

@@ -24,12 +24,13 @@ def main() -> None:
     parser.add_argument("--epochs", type=int, default=40)
     parser.add_argument("--batch", type=int, default=8)
     parser.add_argument("--image-size", type=int, default=640)
+    parser.add_argument("--workers", type=int, default=2, help="more is faster but needs RAM")
     parser.add_argument("--project", type=Path, default=Path("runs").resolve())
     args = parser.parse_args()
 
     model = YOLO(args.base)
     model.train(data=str(args.data), epochs=args.epochs, batch=args.batch, imgsz=args.image_size,
-                project=str(args.project), name=args.name, seed=18, patience=10, workers=4,
+                project=str(args.project), name=args.name, seed=18, patience=10, workers=args.workers,
                 device=0 if torch.cuda.is_available() else "cpu")
     print("Best weights:", model.trainer.best)
 
